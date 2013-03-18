@@ -28,9 +28,9 @@ To work on the Metafacture IDE in Eclipse 4.2 (Juno), first make sure your workb
 
 To import the Metafacture IDE projects, first open the _Git Repositories_ view in Eclipse: _CTRL+3_ -> type _'git'_ and select the _Git Repositories_ view. If there is no _Git Repositories_ view, make sure EGit is installed (see above). In the view, hit _Add an existing Git repository to this view_, browse to the directory where you cloned the @metafacture-ide@ Git repository, select the repository in the list, and hit _Finish_. Now right-click the repository in the view, choose _Import Projects..._ and select all contained projects. After you finish the import, you should have multiple new projects in your workspace.
 
-Now open the @org.culturegraph.mf.ide/juno.target@ file. It should open in a forms-based editor. If it opens in a text editor, make sure the _Eclipse plug-in development environment_ is installed (see above). In the editor, hit _Set as Target Platform_ (in the upper right corner). This will load the required dependencies and should result in a working projects setup without compiler errors. If you have issues, make sure you ran the command line build (see above) and refresh the projects (see _Troubleshooting_ section below).
+Now open the @org.culturegraph.mf.ide/juno.target@ file. It should open in a forms-based editor. If it opens in a text editor, make sure the _Eclipse plug-in development environment_ is installed (see above). In the editor, hit _Set as Target Platform_ (in the upper right corner). This will load the required dependencies. If you have _m2e_ (Maven integration for Eclipse) installed and you get _m2e_ errors on the @pom.xml@ files, open one of the files, go to a line with an error and hit Ctrl + 1 (_Quick Fix_). Select _Discover new m2e connectors_ and install the suggested connectors.
 
-To launch the Metafacture IDE, right-click the @org.culturegraph.mf.ide@ project and select _Run As_ -> _Eclipse Application_.
+This should result in a working projects setup without compiler errors. If you have issues, make sure you ran the command line build (see above) and refresh the projects (see _Troubleshooting_ section below). To launch the Metafacture IDE, right-click the @org.culturegraph.mf.ide@ project and select _Run As_ -> _Eclipse Application_.
 
 h1. Xtext Basics
 
