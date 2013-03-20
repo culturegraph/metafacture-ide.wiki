@@ -2,6 +2,8 @@ For general information on the Metafacture IDE see [[Home]].
 
 h1. Usage
 
+The Metafacture IDE requires Java 7 (see the "Java 7 installation guide":http://docs.oracle.com/javase/7/docs/webnotes/install/index.html if you don't have Java 7 installed).
+
 To install the Metafacture IDE in Eclipse, add the @http://lobid.org/download/tools/p2@ site under _Help_ -> _Install New Software_ ->  _Add..._ and install the 'Metafacture IDE' feature. Alternatively you can download an Eclipse workbench with the Metafacture IDE installed (for Windows, Linux, and Mac) from "http://lobid.org/download/tools":http://lobid.org/download/tools. After a restart, *.flux files will open with the Flux editor. To execute a *.flux file, choose _Run_ -> _Run As_ -> _Flux Workflow_.
 
 h1. Sample
@@ -60,7 +62,7 @@ For details on the Metamorph syntax and functionality have a look at the "Metafa
 
 h2. Flux
 
-Finally, we create the Flux file: create a file (_File_ -> _New_) called @sample.flux@ with the following content:
+Finally, we create the Flux file: create a file (_File_ -> _New_) called @sample.flux@. In the dialog asking _Do you want to add the Xtext nature to the project?_ select _Yes_. Add the following content to the file:
 
 bc. 
 default files = FLUX_DIR;
