@@ -2,36 +2,37 @@ For general information on the Metafacture IDE see [[Home]].
 
 For an introduction to metadata processing with Flux and the Metafacture IDE see "this blog post":http://fsteeg.com/2013/04/28/metadata-processing-with-metafacture-and-eclipse/.
 
-h1. Usage
+h1. Installation
 
-The Metafacture IDE requires Java 7 (see the "Java 7 installation guide":http://docs.oracle.com/javase/7/docs/webnotes/install/index.html if you don't have Java 7 installed).
+The easiest way to install the Metafacture IDE in Eclipse is by using the Eclipse Marketplace: choose _Help_ -> _Eclipse Marketplace_ in Eclipse, search for 'Metafacture', select 'install' and follow the instructions.
 
-The easiest way to install the Metafacture IDE is from the Eclipse Marketplace: choose _Help_ -> _Eclipse Marketplace_ in Eclipse, search for 'Metafacture', select 'install' and follow the instructions.
+If your Eclipse has no Marketplace client installed, you can either install the Marketplace from the standard Eclipse site (under _Help_ -> _Install New Software_) or you can manually add the Metafacture IDE site @http://lobid.org/download/tools/p2@ under _Help_ -> _Install New Software_ ->  _Add..._ and install the 'Metafacture IDE' feature.
 
-After a restart, *.flux files will open with the Flux editor. The editor provides syntax coloring and checking, content assist (CTRL+Space), and an outline view (see screenshot below). To execute a *.flux file,  select the file (in the project explorer or the editor) and choose _Run_ -> _Run As_ -> _Flux Workflow_.
+If you have no Eclipse on your system you can download an Eclipse workbench that includes the Metafacture IDE  (for Windows, Linux, and Mac) from "http://lobid.org/download/tools":http://lobid.org/download/tools.
+
+h1. Usage Overview
+
+After the installation, *.flux files will open with the Flux editor. The editor provides syntax coloring and syntax checking, content assist (CTRL+Space), and an outline view (see screenshot below). To execute a *.flux file, select the file (in the project explorer or the editor) and choose _Run_ -> _Run As_ -> _Flux Workflow_. For detailed usage instructions, see the next section.
 
 !https://dl.dropboxusercontent.com/u/7546431/metafacture-ide.png(Metafacture IDE)!
 
-If your Eclipse has no Marketplace client installed, you can either install the Marketplace from the standard Eclipse site or you can manually add the Metafacture IDE site @http://lobid.org/download/tools/p2@ under _Help_ -> _Install New Software_ ->  _Add..._ and install the 'Metafacture IDE' feature.
-
-Alternatively you can download an Eclipse workbench with the Metafacture IDE installed (for Windows, Linux, and Mac) from "http://lobid.org/download/tools":http://lobid.org/download/tools.
-
-h1. Sample
+h1. Sample Usage
 
 To illustrate the usage of the Metafacture IDE, we provide a small sample transformation of MARC-XML input data to both RDF in N-Triple serialization and to Graphviz DOT.
 
-As the first step, create a project in Eclipse: _File_ -> _New_ -> _Project..._ -> _General_ -> _Project_
+As the first step, create a project in Eclipse: _File_ -> _New_ -> _Project..._ -> _General_ -> _Project_ -> _Next_ -> enter a name -> _Finish_
 
 h2. Input
 
-Copy the sample input file at "https://github.com/culturegraph/metafacture-ide/raw/master/samples/input.xml":https://github.com/culturegraph/metafacture-ide/raw/master/samples/input.xml into your project. This file contains two records in the MARC-XML format.
+Save the sample input file at "https://github.com/culturegraph/metafacture-ide/raw/master/samples/input.xml":https://github.com/culturegraph/metafacture-ide/raw/master/samples/input.xml to any location, select it in your file browser (like the Windows Explorer or the Mac Finder) and copy/paste or drag it into your project in Eclipse.
+
+This file contains two bibliographic records in the MARC-XML format.
 
 h2. Morph
 
-Create a file (_File_ -> _New_) called @morph.xml@ with the following content (this describes the actual transformation):
+Create a file (_File_ -> _New_ -> _File_ -> select your project -> enter @morph.xml@ as the file name -> _Finish_)  with the following content (this describes the actual transformation):
 
-bc. 
-<?xml version="1.0" encoding="UTF-8"?>
+bc. <?xml version="1.0" encoding="UTF-8"?>
 <metamorph xmlns="http://www.culturegraph.org/metamorph"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1">
 	<rules>
@@ -74,8 +75,7 @@ h2. Flux
 
 Finally, we create the Flux file: create a file (_File_ -> _New_) called @sample.flux@. In the dialog asking _Do you want to add the Xtext nature to the project?_ select _Yes_. Add the following content to the file:
 
-bc. 
-default files = FLUX_DIR;
+bc. default files = FLUX_DIR;
 files + "input.xml" |
 open-file |
 decode-xml |
@@ -93,8 +93,7 @@ You can also download this file from "https://github.com/culturegraph/metafactur
 
 This file defines the workflow: open the input file, read it as MARC-XML, transform it using the morph definition from above, encode the result once as N-Triples and once as Graphviz DOT, and finally write both results to files. To execute the workflow, choose the file and select _Run_ -> _Run As_ -> _Flux Workflow_.  If you open the *.nt output file, you should see the following content:
 
-bc. 
-<http://lobid.org/zvdd/hbz/184000> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
+bc. <http://lobid.org/zvdd/hbz/184000> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
 <http://lobid.org/zvdd/hbz/184000> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/vocab/frbr/core#Manifestation> .
 <http://lobid.org/zvdd/hbz/184000> <http://www.w3.org/2004/02/skos/core#Concept> <http://iflastandards.info/ns/isbd/terms/mediatype/T1010> .
 <http://lobid.org/zvdd/hbz/184000> <http://purl.org/dc/terms/medium/issued> "1848" .
@@ -112,8 +111,7 @@ bc.
 
 The *.dot file should contain the following content:
 
-bc. 
-digraph g {
+bc. digraph g {
 	graph[layout=fdp]
 	"<http://lobid.org/zvdd/hbz/184000>" -> "<http://purl.org/dc/terms/BibliographicResource>" [label="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"]
 	"<http://lobid.org/zvdd/hbz/184000>" -> "<http://purl.org/vocab/frbr/core#Manifestation>" [label="http://www.w3.org/1999/02/22-rdf-syntax-ns#type"]
