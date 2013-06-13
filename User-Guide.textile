@@ -10,11 +10,49 @@ If your Eclipse has no Marketplace client installed, you can either install the 
 
 If you have no Eclipse on your system you can download an Eclipse workbench that includes the Metafacture IDE  (for Windows, Linux, and Mac) from "http://lobid.org/download/tools":http://lobid.org/download/tools.
 
-h1. Usage Overview
+h1. Overview
 
-After the installation, *.flux files will open with the Flux editor. The editor provides syntax coloring and syntax checking, content assist (CTRL+Space), and an outline view (see screenshot below). To execute a *.flux file, select the file (in the project explorer or the editor) and choose _Run_ -> _Run As_ -> _Flux Workflow_. For detailed usage instructions, see the next section.
+After the installation, *.flux files will open with the Flux editor. The Metafacture IDE provides syntax coloring and syntax checking, semantic validation, content assist (CTRL+Space), an outline view, workflow visualization, and a launcher to execute Flux files (see screenshot and the _Features_ section below).
 
 !https://dl.dropboxusercontent.com/u/7546431/metafacture-ide.png(Metafacture IDE)!
+
+h1. Features
+
+h2. Syntax coloring and syntax checking
+
+The editor will highlight parts of your Flux files (like keywords and string literals, see screenshot above). It will also check for syntax errors (like forgotten semicolons or misplaces braces). The syntax errors are reported both in the editor ruler and the _Problems_ view (see also section on _Semantic validation_).
+
+h2. Outline view
+
+The outline view provides a visual tree-like representation of your Flux workflow. It includes the input and output types of the Flux commands (in the form @Input -> Output@). See the section on _Semantic validation_ for more on input and output types.
+
+The elements in the Outline view are linked to the corresponding parts of you Flux file in the editor: double-clicking the elements will highlight the corresponding text. If you enable the _Link with Editor_ button in the Outline view, the active editor element will be highlighted in the Outline and vice versa:
+
+!https://f.cloud.github.com/assets/128229/642396/8c567bd6-d359-11e2-8bdd-665a94ba27ea.png(Flux editor and Outline view)!
+
+h2. Semantic validation
+
+Flux workflows describe typed processing pipelines: each Flux command accepts a particular input type and produces a particular output type. These are declared as annotations on the classes that implement the commands. The editor verifies that your workflows are valid as far as the input and output types are concerned. If a command requires a different input type than what the previous command outputs, the editor will display an error.
+
+If the class that implements a command does not declare its input and output types, the editor will display a warning: these workflows may be correct, but the editor can't verify them, so you should double check such commands and their inputs and outputs.
+
+The errors and warnings are displayed both in the ruler and in the Problems view. Double-clicking a problem in that view will highlight the corresponding command in the editor. If you enable the _Link with Editor_ button in the Outline view, this will also highlight the corresponding command there (which includes the correct input and output types). This can help you in debugging your problem. See the screenshot below to get the idea:
+
+!https://f.cloud.github.com/assets/128229/642320/1b71e502-d356-11e2-9961-7024746f6a79.png(Problem markers in the Flux editor)!
+
+h2. Content assist
+
+The Flux editor provides content assist (also known as auto completion or auto suggest) for the current cursor position. The content assist is triggered by CTRL+Space and displays commands and their documentation. Right after a @|@, this will display all commands available (see screenshot at the top of this page). If you trigger the content assist after writing something like @decode-@, you will get all available completions:
+
+!https://dl.dropboxusercontent.com/u/7546431/metafacture-ide-content-assist.png(Content assist in the Flux editor)!
+
+h2. Workflow visualization
+
+On saving a Flux file in the editor, a corresponding Graphviz DOT file is generated in the project's @src-gen@ folder. If you open the Zest graph view and enable listening to changes in the workspace (Window -> Show View -> Other... -> Visualization -> Zest Graph, enable the first, i.e. leftmost button on that view), this will visualize the workflow currently edited in the Flux editor (see screenshot at the top of this page).
+
+h2. Execution
+
+To execute a *.flux file, select the file (in the project explorer or the editor) and choose _Run_ -> _Run As_ -> _Flux Workflow_. For detailed usage instructions, see the _Sample Usage_ section below.
 
 h1. Sample Usage
 
