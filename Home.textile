@@ -1,13 +1,1 @@
-h1. Metafacture IDE
-
-The Metafacture IDE provides Eclipse integration for the "Culturegraph Metafacture":https://github.com/culturegraph/metafacture-core/wiki tools.
-
-It currently consists of an Xtext-based editor and a launcher for the Metafacture Flux language. Flux is a domain-specific language (DSL) used to drive metadata transformation workflows based on Metafacture, a stream based data processing framework with an XML-based metadata transformation language.
-
-h1. User Documentation
-
-The [[User Guide]] describes how to set up and use the Metafacture IDE for metadata transformation.
-
-h1. Developer Documentation
-
-The [[Developer Guide]] describes how to set up an environment for working on the Metafacture IDE.
+Moved to: "https://github.com/culturegraph/metafacture-ide/blob/master/README.textile":https://github.com/culturegraph/metafacture-ide/blob/master/README.textile
